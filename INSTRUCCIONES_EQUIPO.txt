@@ -106,7 +106,6 @@ TODOS
 ------------------------------------------------------------------
 Necesitan Python 3.10 o superior y Git.
 
-  git clone https://github.com/USUARIO/automatalang.git
   cd automatalang
   python -m venv .venv
   .venv\Scripts\activate          (Windows)
