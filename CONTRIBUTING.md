@@ -3,13 +3,15 @@
 ## 1. Preparar el entorno (una sola vez)
 
 ```bash
+git clone https://github.com/Gabs58/automatalang.git
 cd automatalang
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m unittest discover -s pruebas -t .
 ```
 
+**`INSTRUCCIONES_EQUIPO.txt`**
+- Línea 109: `  cd automatalang` → **pon el cursor al inicio de esta línea**, escribe la línea nueva y presiona Enter.
+
+Debe quedar así, con dos espacios al inicio de cada línea:
 Si todo está bien, la última línea dice `OK (skipped=8)`. Las pruebas omitidas son las de las tareas pendientes.
 
 Para ver la interfaz web: `python -m automatalang --servidor` y abre http://localhost:8000.
