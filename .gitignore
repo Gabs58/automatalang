@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+*.jar
+node_modules/
+*.zip
+reporte*.html
+par_unos.js
+.DS_Store
