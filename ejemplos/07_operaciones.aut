@@ -1,0 +1,25 @@
+# Operaciones entre lenguajes: union, interseccion, complemento, concatenacion y estrella
+
+afd EmpiezaA {
+    alfabeto: {a, b}
+    estados: {i, s, x}
+    inicial: i
+    finales: {s}
+    transiciones {
+        (i, a) -> s   (i, b) -> x
+        (s, {a, b}) -> s
+        (x, {a, b}) -> x
+    }
+}
+
+afnd TerminaB = regex "(a|b)*b" sobre {a, b}
+
+union EmpiezaA, TerminaB como AoB
+interseccion EmpiezaA, TerminaB como AyB
+complemento EmpiezaA como NoEmpiezaA
+complemento NoEmpiezaA como DobleComplemento
+equivalentes EmpiezaA, DobleComplemento
+concatenar EmpiezaA, TerminaB como AluegoB
+estrella TerminaB como VariasB
+
+probar AyB con "ab", "aab", "ba", "aba"

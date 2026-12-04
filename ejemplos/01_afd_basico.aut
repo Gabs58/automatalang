@@ -1,0 +1,19 @@
+# Cadenas binarias con un numero par de unos
+
+afd ParUnos {
+    alfabeto: {0, 1}
+    estados: {par, impar}
+    inicial: par
+    finales: {par}
+    transiciones {
+        (par, 0) -> par
+        (par, 1) -> impar
+        (impar, 0) -> impar
+        (impar, 1) -> par
+    }
+}
+
+describir ParUnos
+probar ParUnos con "", "1", "11", "1010", "111"
+traza ParUnos con "1011"
+graficar ParUnos

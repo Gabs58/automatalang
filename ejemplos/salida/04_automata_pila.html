@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>AutómataLang — 04_automata_pila.aut</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1f23}
+h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
+ul.diag{list-style:none;padding:0} ul.diag li{padding:.35rem .6rem;border-left:4px solid;margin:.3rem 0;background:#fafafa}
+li.error{border-color:#c62828} li.advertencia{border-color:#ef8f00} li.nota{border-color:#00838f} li.ok{border-color:#2e7d32}
+section{border:1px solid #e3e3e3;border-radius:10px;padding:.4rem 1rem 1rem;margin:1rem 0}
+h3 small{color:#888;font-weight:normal;font-size:.8rem}
+pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.grafo{text-align:center;overflow:auto} .grafo svg{max-width:100%;height:auto}
+</style></head><body>
+<h1>AutómataLang</h1><p class="sub">04_automata_pila.aut · ejecutado</p>
+<h2>Diagnosticos</h2><ul class="diag"><li class="ok">sin errores ni advertencias</li></ul>
+<h2>Resultados</h2><section><h3>probar AnBn <small>linea 19</small></h3><pre>&quot;ab&quot;                   ACEPTA   acepta en el estado final q2
+&quot;aaabbb&quot;               ACEPTA   acepta en el estado final q2
+&quot;aabbb&quot;                RECHAZA  ninguna rama acepta (6 configuraciones exploradas)
+&quot;abab&quot;                 RECHAZA  ninguna rama acepta (4 configuraciones exploradas)
+ε (cadena vacia)       RECHAZA  ninguna rama acepta (1 configuraciones exploradas)</pre></section><section><h3>traza AnBn con &quot;aabb&quot; <small>linea 20</small></h3><pre>  0. (q0, aabb, Z)
+  1. (q0, abb, AZ)
+  2. (q0, bb, AAZ)
+  3. (q1, b, AZ)
+  4. (q1, ε, Z)
+  5. (q2, ε, Z)
+resultado: ACEPTA (acepta en el estado final q2)</pre></section><section><h3>probar Parentesis <small>linea 37</small></h3><pre>&quot;()&quot;                   ACEPTA   acepta por pila vacia
+&quot;(()())&quot;               ACEPTA   acepta por pila vacia
+&quot;(()&quot;                  RECHAZA  ninguna rama acepta (5 configuraciones exploradas)
+&quot;)(&quot;                   RECHAZA  ninguna rama acepta (2 configuraciones exploradas)</pre></section><section><h3>graficar AnBn <small>linea 38</small></h3><pre>3 estados, 5 transiciones</pre><div class="grafo"><svg width="352pt" height="99pt"
+ viewBox="0.00 0.00 352.29 99.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 95.5)">
+<title>AnBn</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-95.5 348.29,-95.5 348.29,4 -4,4"/>
+<!-- __inicio -->
+<g id="node1" class="node">
+<title>__inicio</title>
+<ellipse fill="black" stroke="black" cx="5.4" cy="-26.75" rx="5.4" ry="5.4"/>
+</g>
+<!-- q0 -->
+<g id="node2" class="node">
+<title>q0</title>
+<ellipse fill="none" stroke="black" cx="70.55" cy="-26.75" rx="23" ry="23"/>
+<text text-anchor="middle" x="70.55" y="-23.05" font-family="Helvetica,sans-Serif" font-size="14.00">q0</text>
+</g>
+<!-- __inicio&#45;&gt;q0 -->
+<g id="edge1" class="edge">
+<title>__inicio&#45;&gt;q0</title>
+<path fill="none" stroke="black" d="M10.94,-26.75C16.67,-26.75 27.03,-26.75 37.47,-26.75"/>
+<polygon fill="black" stroke="black" points="37.76,-30.25 47.76,-26.75 37.76,-23.25 37.76,-30.25"/>
+</g>
+<!-- q0&#45;&gt;q0 -->
+<g id="edge2" class="edge">
+<title>q0&#45;&gt;q0</title>
+<path fill="none" stroke="black" d="M63.2,-48.55C62.39,-58.66 64.84,-67.5 70.55,-67.5 74.2,-67.5 76.52,-63.87 77.5,-58.6"/>
+<polygon fill="black" stroke="black" points="81,-58.68 77.9,-48.55 74.01,-58.4 81,-58.68"/>
+<text text-anchor="middle" x="70.55" y="-82.7" font-family="Helvetica,sans-Serif" font-size="11.00">a, Z / AZ</text>
+<text text-anchor="middle" x="70.55" y="-70.7" font-family="Helvetica,sans-Serif" font-size="11.00">a, A / AA</text>
+</g>
+<!-- q1 -->
+<g id="node3" class="node">
+<title>q1</title>
+<ellipse fill="none" stroke="black" cx="192.04" cy="-26.75" rx="23" ry="23"/>
+<text text-anchor="middle" x="192.04" y="-23.05" font-family="Helvetica,sans-Serif" font-size="14.00">q1</text>
+</g>
+<!-- q0&#45;&gt;q1 -->
+<g id="edge3" class="edge">
+<title>q0&#45;&gt;q1</title>
+<path fill="none" stroke="black" d="M93.47,-26.75C111.83,-26.75 138.28,-26.75 159.02,-26.75"/>
+<polygon fill="black" stroke="black" points="159.27,-30.25 169.27,-26.75 159.27,-23.25 159.27,-30.25"/>
+<text text-anchor="middle" x="131.3" y="-29.95" font-family="Helvetica,sans-Serif" font-size="11.00">b, A / ε</text>
+</g>
+<!-- q1&#45;&gt;q1 -->
+<g id="edge4" class="edge">
+<title>q1&#45;&gt;q1</title>
+<path fill="none" stroke="black" d="M181.26,-46.87C179.43,-57.67 183.02,-67.5 192.04,-67.5 197.97,-67.5 201.55,-63.26 202.8,-57.3"/>
+<polygon fill="black" stroke="black" points="206.3,-56.89 202.83,-46.87 199.3,-56.86 206.3,-56.89"/>
+<text text-anchor="middle" x="192.04" y="-70.7" font-family="Helvetica,sans-Serif" font-size="11.00">b, A / ε</text>
+</g>
+<!-- q2 -->
+<g id="node4" class="node">
+<title>q2</title>
+<ellipse fill="none" stroke="black" cx="317.54" cy="-26.75" rx="22.96" ry="22.96"/>
+<ellipse fill="none" stroke="black" cx="317.54" cy="-26.75" rx="27" ry="27"/>
+<text text-anchor="middle" x="317.54" y="-23.05" font-family="Helvetica,sans-Serif" font-size="14.00">q2</text>
+</g>
+<!-- q1&#45;&gt;q2 -->
+<g id="edge5" class="edge">
+<title>q1&#45;&gt;q2</title>
+<path fill="none" stroke="black" d="M214.84,-26.75C232.96,-26.75 259.14,-26.75 280.4,-26.75"/>
+<polygon fill="black" stroke="black" points="280.69,-30.25 290.69,-26.75 280.69,-23.25 280.69,-30.25"/>
+<text text-anchor="middle" x="252.79" y="-29.95" font-family="Helvetica,sans-Serif" font-size="11.00">ε, Z / Z</text>
+</g>
+</g>
+</svg>
+</div></section>
+<details><summary>Programa fuente</summary><pre># Lenguaje { a^n b^n | n &gt;= 1 } y parentesis balanceados
+
+ap AnBn {
+    alfabeto: {a, b}
+    estados: {q0, q1, q2}
+    inicial: q0
+    finales: {q2}
+    pila: {Z, A}
+    fondo: Z
+    transiciones {
+        (q0, a, Z) -&gt; (q0, AZ)
+        (q0, a, A) -&gt; (q0, AA)
+        (q0, b, A) -&gt; (q1, ε)
+        (q1, b, A) -&gt; (q1, ε)
+        (q1, ε, Z) -&gt; (q2, Z)
+    }
+}
+
+probar AnBn con &quot;ab&quot;, &quot;aaabbb&quot;, &quot;aabbb&quot;, &quot;abab&quot;, &quot;&quot;
+traza AnBn con &quot;aabb&quot;
+
+ap Parentesis {
+    alfabeto: {&#x27;(&#x27;, &#x27;)&#x27;}
+    estados: {q}
+    inicial: q
+    pila: {Z, P}
+    fondo: Z
+    acepta por pila vacia
+    transiciones {
+        (q, &#x27;(&#x27;, Z) -&gt; (q, PZ)
+        (q, &#x27;(&#x27;, P) -&gt; (q, PP)
+        (q, &#x27;)&#x27;, P) -&gt; (q, ε)
+        (q, ε, Z) -&gt; (q, ε)
+    }
+}
+
+probar Parentesis con &quot;()&quot;, &quot;(()())&quot;, &quot;(()&quot;, &quot;)(&quot;
+graficar AnBn
+</pre></details>
+
+</body></html>

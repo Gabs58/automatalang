@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>AutómataLang — 01_afd_basico.aut</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1f23}
+h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
+ul.diag{list-style:none;padding:0} ul.diag li{padding:.35rem .6rem;border-left:4px solid;margin:.3rem 0;background:#fafafa}
+li.error{border-color:#c62828} li.advertencia{border-color:#ef8f00} li.nota{border-color:#00838f} li.ok{border-color:#2e7d32}
+section{border:1px solid #e3e3e3;border-radius:10px;padding:.4rem 1rem 1rem;margin:1rem 0}
+h3 small{color:#888;font-weight:normal;font-size:.8rem}
+pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.grafo{text-align:center;overflow:auto} .grafo svg{max-width:100%;height:auto}
+</style></head><body>
+<h1>AutómataLang</h1><p class="sub">01_afd_basico.aut · ejecutado</p>
+<h2>Diagnosticos</h2><ul class="diag"><li class="ok">sin errores ni advertencias</li></ul>
+<h2>Resultados</h2><section><h3>describir ParUnos <small>linea 16</small></h3><pre>ParUnos: automata finito determinista
+  Q  = {par, impar}
+  Σ  = {0, 1}
+  q0 = par
+  F  = {par}
+  δ:
+       | estado | 0     | 1
+    →* | par    | par   | impar
+       | impar  | impar | par</pre></section><section><h3>probar ParUnos <small>linea 17</small></h3><pre>ε (cadena vacia)       ACEPTA   termina en par, final
+&quot;1&quot;                    RECHAZA  termina en impar, no final
+&quot;11&quot;                   ACEPTA   termina en par, final
+&quot;1010&quot;                 ACEPTA   termina en par, final
+&quot;111&quot;                  RECHAZA  termina en impar, no final</pre></section><section><h3>traza ParUnos con &quot;1011&quot; <small>linea 18</small></h3><pre>  0. inicio en par
+  1. δ(par, 1) = impar
+  2. δ(impar, 0) = impar
+  3. δ(impar, 1) = par
+  4. δ(par, 1) = impar
+resultado: RECHAZA (termina en impar, no final)</pre></section><section><h3>graficar ParUnos <small>linea 19</small></h3><pre>2 estados, 4 transiciones</pre><div class="grafo"><svg width="233pt" height="112pt"
+ viewBox="0.00 0.00 232.89 112.09" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 108.09)">
+<title>ParUnos</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-108.09 228.89,-108.09 228.89,4 -4,4"/>
+<!-- __inicio -->
+<g id="node1" class="node">
+<title>__inicio</title>
+<ellipse fill="black" stroke="black" cx="5.4" cy="-37.05" rx="5.4" ry="5.4"/>
+</g>
+<!-- par -->
+<g id="node2" class="node">
+<title>par</title>
+<ellipse fill="none" stroke="black" cx="77.8" cy="-37.05" rx="26" ry="26"/>
+<ellipse fill="none" stroke="black" cx="77.8" cy="-37.05" rx="30" ry="30"/>
+<text text-anchor="middle" x="77.8" y="-33.35" font-family="Helvetica,sans-Serif" font-size="14.00">par</text>
+</g>
+<!-- __inicio&#45;&gt;par -->
+<g id="edge1" class="edge">
+<title>__inicio&#45;&gt;par</title>
+<path fill="none" stroke="black" d="M11.02,-37.05C16.68,-37.05 26.83,-37.05 37.49,-37.05"/>
+<polygon fill="black" stroke="black" points="37.73,-40.55 47.73,-37.05 37.73,-33.55 37.73,-40.55"/>
+</g>
+<!-- par&#45;&gt;par -->
+<g id="edge2" class="edge">
+<title>par&#45;&gt;par</title>
+<path fill="none" stroke="black" d="M68.81,-66.1C68.61,-76.54 71.61,-85.04 77.8,-85.04 81.76,-85.04 84.42,-81.55 85.76,-76.3"/>
+<polygon fill="black" stroke="black" points="89.27,-76.4 86.79,-66.1 82.3,-75.7 89.27,-76.4"/>
+<text text-anchor="middle" x="77.8" y="-88.24" font-family="Helvetica,sans-Serif" font-size="11.00">0</text>
+</g>
+<!-- impar -->
+<g id="node3" class="node">
+<title>impar</title>
+<ellipse fill="none" stroke="black" cx="187.84" cy="-37.05" rx="37.09" ry="37.09"/>
+<text text-anchor="middle" x="187.84" y="-33.35" font-family="Helvetica,sans-Serif" font-size="14.00">impar</text>
+</g>
+<!-- par&#45;&gt;impar -->
+<g id="edge3" class="edge">
+<title>par&#45;&gt;impar</title>
+<path fill="none" stroke="black" d="M108.04,-37.05C117.98,-37.05 129.36,-37.05 140.32,-37.05"/>
+<polygon fill="black" stroke="black" points="140.63,-40.55 150.63,-37.05 140.63,-33.55 140.63,-40.55"/>
+<text text-anchor="middle" x="129.3" y="-40.25" font-family="Helvetica,sans-Serif" font-size="11.00">1</text>
+</g>
+<!-- impar&#45;&gt;par -->
+<g id="edge5" class="edge">
+<title>impar&#45;&gt;par</title>
+<path fill="none" stroke="black" d="M153.5,-23.05C144.57,-20.75 134.88,-19.54 125.8,-21.05 122.56,-21.58 119.26,-22.31 115.97,-23.16"/>
+<polygon fill="black" stroke="black" points="114.85,-19.84 106.24,-26.03 116.82,-26.56 114.85,-19.84"/>
+<text text-anchor="middle" x="129.3" y="-24.25" font-family="Helvetica,sans-Serif" font-size="11.00">1</text>
+</g>
+<!-- impar&#45;&gt;impar -->
+<g id="edge4" class="edge">
+<title>impar&#45;&gt;impar</title>
+<path fill="none" stroke="black" d="M176.98,-72.52C177.2,-83.48 180.82,-92.09 187.84,-92.09 192.45,-92.09 195.6,-88.39 197.27,-82.74"/>
+<polygon fill="black" stroke="black" points="200.78,-82.91 198.71,-72.52 193.85,-81.94 200.78,-82.91"/>
+<text text-anchor="middle" x="187.84" y="-95.29" font-family="Helvetica,sans-Serif" font-size="11.00">0</text>
+</g>
+</g>
+</svg>
+</div></section>
+<details><summary>Programa fuente</summary><pre># Cadenas binarias con un numero par de unos
+
+afd ParUnos {
+    alfabeto: {0, 1}
+    estados: {par, impar}
+    inicial: par
+    finales: {par}
+    transiciones {
+        (par, 0) -&gt; par
+        (par, 1) -&gt; impar
+        (impar, 0) -&gt; impar
+        (impar, 1) -&gt; par
+    }
+}
+
+describir ParUnos
+probar ParUnos con &quot;&quot;, &quot;1&quot;, &quot;11&quot;, &quot;1010&quot;, &quot;111&quot;
+traza ParUnos con &quot;1011&quot;
+graficar ParUnos
+</pre></details>
+
+</body></html>

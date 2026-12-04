@@ -1,0 +1,28 @@
+── describir ParUnos  (linea 16)
+   ParUnos: automata finito determinista
+     Q  = {par, impar}
+     Σ  = {0, 1}
+     q0 = par
+     F  = {par}
+     δ:
+          | estado | 0     | 1
+       →* | par    | par   | impar
+          | impar  | impar | par
+
+── probar ParUnos  (linea 17)
+   ε (cadena vacia)       ACEPTA   termina en par, final
+   "1"                    RECHAZA  termina en impar, no final
+   "11"                   ACEPTA   termina en par, final
+   "1010"                 ACEPTA   termina en par, final
+   "111"                  RECHAZA  termina en impar, no final
+
+── traza ParUnos con "1011"  (linea 18)
+     0. inicio en par
+     1. δ(par, 1) = impar
+     2. δ(impar, 0) = impar
+     3. δ(impar, 1) = par
+     4. δ(par, 1) = impar
+   resultado: RECHAZA (termina en impar, no final)
+
+── graficar ParUnos  (linea 19)
+   2 estados, 4 transiciones

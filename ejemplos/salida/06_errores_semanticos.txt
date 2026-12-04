@@ -1,0 +1,20 @@
+06_errores_semanticos.aut:7:18: error: el estado final 'q5' no esta declarado en los estados de 'Malo'
+06_errores_semanticos.aut:10:13: error: no determinismo: δ(q0, 0) ya va a q1 (linea 9); aqui va a q2
+06_errores_semanticos.aut:11:13: error: el simbolo '2' no pertenece al alfabeto de 'Malo' {0, 1}
+06_errores_semanticos.aut:12:13: error: un afd no admite transiciones ε
+06_errores_semanticos.aut:13:9: error: el estado 'q3' no esta declarado en los estados de 'Malo'
+06_errores_semanticos.aut:14:19: error: un AFD tiene exactamente un destino por transicion; si necesitas varios, declara un afnd
+06_errores_semanticos.aut:23:4: nota: 'Ok' no usa no determinismo ni ε; podria declararse como afd
+06_errores_semanticos.aut:27:4: error: el simbolo de entrada '1' debe pertenecer tambien al alfabeto de cinta
+06_errores_semanticos.aut:29:12: error: el simbolo '1' no pertenece al alfabeto de cinta de 'Turing' {0, _}
+06_errores_semanticos.aut:29:12: error: el blanco '1' no puede pertenecer al alfabeto de entrada
+06_errores_semanticos.aut:34:25: error: movimiento 'R' invalido; usa D (derecha), I (izquierda) o N (no mover)
+06_errores_semanticos.aut:35:8: advertencia: la transicion desde el estado final 'h' nunca se usa: la maquina se detiene al llegar a un final
+06_errores_semanticos.aut:39:10: error: 'Ok' es un afnd y esta operacion requiere un afd; primero usa: convertir Ok en afd como ...
+06_errores_semanticos.aut:40:14: error: la cadena "aab" usa 'b', fuera del alfabeto de 'Ok' {a}
+06_errores_semanticos.aut:40:21: error: la cadena "abc" usa 'b', 'c', fuera del alfabeto de 'Ok' {a}
+06_errores_semanticos.aut:41:17: error: 'Turing' es un mt y esta operacion requiere un afd o afnd
+06_errores_semanticos.aut:42:9: error: 'Okk' no ha sido declarado; ¿quisiste decir 'Ok'?
+06_errores_semanticos.aut:43:4: error: 'Ok' ya fue declarado en la linea 18
+
+16 error(es): el programa no se ejecuto

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>AutómataLang — 09_gramaticas.aut</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1f23}
+h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
+ul.diag{list-style:none;padding:0} ul.diag li{padding:.35rem .6rem;border-left:4px solid;margin:.3rem 0;background:#fafafa}
+li.error{border-color:#c62828} li.advertencia{border-color:#ef8f00} li.nota{border-color:#00838f} li.ok{border-color:#2e7d32}
+section{border:1px solid #e3e3e3;border-radius:10px;padding:.4rem 1rem 1rem;margin:1rem 0}
+h3 small{color:#888;font-weight:normal;font-size:.8rem}
+pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.grafo{text-align:center;overflow:auto} .grafo svg{max-width:100%;height:auto}
+</style></head><body>
+<h1>AutómataLang</h1><p class="sub">09_gramaticas.aut · ejecutado</p>
+<h2>Diagnosticos</h2><ul class="diag"><li class="nota"><b>nota</b> linea 4:10 — &#x27;Expr&#x27; tiene recursion izquierda en E, T: no puede ser LL(1)</li></ul>
+<h2>Resultados</h2><section><h3>describir ExprLL <small>linea 19</small></h3><pre>ExprLL: gramatica libre de contexto
+  V = {E, E2, T, T2, F}
+  T = {+, *, (, ), i}
+  S = E
+  P:
+    E -&gt; T E2
+    E2 -&gt; + T E2 | ε
+    T -&gt; F T2
+    T2 -&gt; * F T2 | ε
+    F -&gt; ( E ) | i</pre></section><section><h3>ll1 Expr <small>linea 20</small></h3><pre>anulables: {}
+
+  | PRIMEROS | SIGUIENTES
+E | {(, i}   | {$, ), +}
+T | {(, i}   | {$, ), *, +}
+F | {(, i}   | {$, ), *, +}
+
+M | + | * | (             | ) | i             | $
+E |   |   | E→E + T / E→T |   | E→E + T / E→T |
+T |   |   | T→T * F / T→F |   | T→T * F / T→F |
+F |   |   | F→( E )       |   | F→i           |
+
+la gramatica NO es LL(1): 4 celda(s) con conflicto
+  M[E, i]: E→E + T / E→T
+  M[E, (]: E→E + T / E→T
+  M[T, i]: T→T * F / T→F
+  M[T, (]: T→T * F / T→F</pre></section><section><h3>ll1 ExprLL <small>linea 21</small></h3><pre>anulables: {E2, T2}
+
+   | PRIMEROS | SIGUIENTES
+E  | {(, i}   | {$, )}
+E2 | {+, ε}   | {$, )}
+T  | {(, i}   | {$, ), +}
+T2 | {*, ε}   | {$, ), +}
+F  | {(, i}   | {$, ), *, +}
+
+M  | +         | *         | (       | )    | i      | $
+E  |           |           | E→T E2  |      | E→T E2 |
+E2 | E2→+ T E2 |           |         | E2→ε |        | E2→ε
+T  |           |           | T→F T2  |      | T→F T2 |
+T2 | T2→ε      | T2→* F T2 |         | T2→ε |        | T2→ε
+F  |           |           | F→( E ) |      | F→i    |
+
+la gramatica ES LL(1): ninguna celda tiene mas de una produccion</pre></section><section><h3>analizar ExprLL con &quot;i+i*i&quot; <small>linea 22</small></h3><pre>pila                          entrada   accion
+$ E                            i+i*i$   E -&gt; T E2
+$ E2 T                         i+i*i$   T -&gt; F T2
+$ E2 T2 F                      i+i*i$   F -&gt; i
+$ E2 T2 i                      i+i*i$   coincide &#x27;i&#x27;
+$ E2 T2                         +i*i$   T2 -&gt; ε
+$ E2                            +i*i$   E2 -&gt; + T E2
+$ E2 T +                        +i*i$   coincide &#x27;+&#x27;
+$ E2 T                           i*i$   T -&gt; F T2
+$ E2 T2 F                        i*i$   F -&gt; i
+$ E2 T2 i                        i*i$   coincide &#x27;i&#x27;
+$ E2 T2                           *i$   T2 -&gt; * F T2
+$ E2 T2 F *                       *i$   coincide &#x27;*&#x27;
+$ E2 T2 F                          i$   F -&gt; i
+$ E2 T2 i                          i$   coincide &#x27;i&#x27;
+$ E2 T2                             $   T2 -&gt; ε
+$ E2                                $   E2 -&gt; ε
+$                                   $   aceptar
+resultado: ACEPTA (la cadena es valida segun la tabla LL(1))</pre></section><section><h3>analizar ExprLL con &quot;i+*i&quot; <small>linea 23</small></h3><pre>pila                          entrada   accion
+$ E                             i+*i$   E -&gt; T E2
+$ E2 T                          i+*i$   T -&gt; F T2
+$ E2 T2 F                       i+*i$   F -&gt; i
+$ E2 T2 i                       i+*i$   coincide &#x27;i&#x27;
+$ E2 T2                          +*i$   T2 -&gt; ε
+$ E2                             +*i$   E2 -&gt; + T E2
+$ E2 T +                         +*i$   coincide &#x27;+&#x27;
+$ E2 T                            *i$   error: M[T, *] esta vacia
+resultado: RECHAZA (no hay produccion de T que empiece con &#x27;*&#x27; (posicion 2))</pre></section><section><h3>probar Expr <small>linea 25</small></h3><pre>&quot;i&quot;                    ACEPTA   la gramatica genera la cadena
+&quot;i+i*i&quot;                ACEPTA   la gramatica genera la cadena
+&quot;(i+i)*i&quot;              ACEPTA   la gramatica genera la cadena
+&quot;i+&quot;                   RECHAZA  la gramatica no genera la cadena
+&quot;()&quot;                   RECHAZA  la gramatica no genera la cadena</pre></section><section><h3>probar Palindromos <small>linea 32</small></h3><pre>ε (cadena vacia)       ACEPTA   la gramatica genera la cadena
+&quot;abba&quot;                 ACEPTA   la gramatica genera la cadena
+&quot;abab&quot;                 RECHAZA  la gramatica no genera la cadena
+&quot;baab&quot;                 ACEPTA   la gramatica genera la cadena</pre></section><section><h3>convertir Palindromos en ap PalindromosAP <small>linea 33</small></h3><pre>construccion estandar: el AP simula derivaciones por la izquierda
+  - expande un no terminal del tope con una de sus producciones (ε-transicion)
+  - consume un terminal cuando coincide con el tope de la pila
+
+δ(inicio, ε, Z0) ∋ (ciclo, S Z0)
+δ(ciclo, ε, S) ∋ (ciclo, aSa)
+δ(ciclo, ε, S) ∋ (ciclo, bSb)
+δ(ciclo, ε, S) ∋ (ciclo, ε)
+δ(ciclo, a, a) ∋ (ciclo, ε)
+δ(ciclo, b, b) ∋ (ciclo, ε)
+δ(ciclo, ε, Z0) ∋ (fin, Z0)</pre><div class="grafo"><svg width="429pt" height="151pt"
+ viewBox="0.00 0.00 429.28 150.99" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 146.99)">
+<title>PalindromosAP</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-146.99 425.28,-146.99 425.28,4 -4,4"/>
+<!-- __inicio -->
+<g id="node1" class="node">
+<title>__inicio</title>
+<ellipse fill="black" stroke="black" cx="5.4" cy="-34.45" rx="5.4" ry="5.4"/>
+</g>
+<!-- inicio -->
+<g id="node2" class="node">
+<title>inicio</title>
+<ellipse fill="none" stroke="black" cx="82.25" cy="-34.45" rx="34.39" ry="34.39"/>
+<text text-anchor="middle" x="82.25" y="-30.75" font-family="Helvetica,sans-Serif" font-size="14.00">inicio</text>
+</g>
+<!-- __inicio&#45;&gt;inicio -->
+<g id="edge1" class="edge">
+<title>__inicio&#45;&gt;inicio</title>
+<path fill="none" stroke="black" d="M10.86,-34.45C16.45,-34.45 26.63,-34.45 37.55,-34.45"/>
+<polygon fill="black" stroke="black" points="37.67,-37.95 47.67,-34.45 37.67,-30.95 37.67,-37.95"/>
+</g>
+<!-- ciclo -->
+<g id="node3" class="node">
+<title>ciclo</title>
+<ellipse fill="none" stroke="black" cx="247.24" cy="-34.45" rx="30.59" ry="30.59"/>
+<text text-anchor="middle" x="247.24" y="-30.75" font-family="Helvetica,sans-Serif" font-size="14.00">ciclo</text>
+</g>
+<!-- inicio&#45;&gt;ciclo -->
+<g id="edge2" class="edge">
+<title>inicio&#45;&gt;ciclo</title>
+<path fill="none" stroke="black" d="M117.02,-34.45C143.06,-34.45 179.15,-34.45 206.57,-34.45"/>
+<polygon fill="black" stroke="black" points="206.62,-37.95 216.62,-34.45 206.62,-30.95 206.62,-37.95"/>
+<text text-anchor="middle" x="166.69" y="-37.65" font-family="Helvetica,sans-Serif" font-size="11.00">ε, Z0 / S Z0</text>
+</g>
+<!-- ciclo&#45;&gt;ciclo -->
+<g id="edge3" class="edge">
+<title>ciclo&#45;&gt;ciclo</title>
+<path fill="none" stroke="black" d="M233.49,-61.9C232.54,-73.31 237.12,-82.99 247.24,-82.99 254.04,-82.99 258.34,-78.62 260.14,-72.29"/>
+<polygon fill="black" stroke="black" points="263.66,-72.15 260.99,-61.9 256.69,-71.58 263.66,-72.15"/>
+<text text-anchor="middle" x="247.24" y="-134.19" font-family="Helvetica,sans-Serif" font-size="11.00">ε, S / aSa</text>
+<text text-anchor="middle" x="247.24" y="-122.19" font-family="Helvetica,sans-Serif" font-size="11.00">ε, S / bSb</text>
+<text text-anchor="middle" x="247.24" y="-110.19" font-family="Helvetica,sans-Serif" font-size="11.00">ε, S / ε</text>
+<text text-anchor="middle" x="247.24" y="-98.19" font-family="Helvetica,sans-Serif" font-size="11.00">a, a / ε</text>
+<text text-anchor="middle" x="247.24" y="-86.19" font-family="Helvetica,sans-Serif" font-size="11.00">b, b / ε</text>
+</g>
+<!-- fin -->
+<g id="node4" class="node">
+<title>fin</title>
+<ellipse fill="none" stroke="black" cx="394.54" cy="-34.45" rx="22.96" ry="22.96"/>
+<ellipse fill="none" stroke="black" cx="394.54" cy="-34.45" rx="27" ry="27"/>
+<text text-anchor="middle" x="394.54" y="-30.75" font-family="Helvetica,sans-Serif" font-size="14.00">fin</text>
+</g>
+<!-- ciclo&#45;&gt;fin -->
+<g id="edge4" class="edge">
+<title>ciclo&#45;&gt;fin</title>
+<path fill="none" stroke="black" d="M277.99,-34.45C300.99,-34.45 332.93,-34.45 357.39,-34.45"/>
+<polygon fill="black" stroke="black" points="357.71,-37.95 367.71,-34.45 357.71,-30.95 357.71,-37.95"/>
+<text text-anchor="middle" x="322.79" y="-37.65" font-family="Helvetica,sans-Serif" font-size="11.00">ε, Z0 / Z0</text>
+</g>
+</g>
+</svg>
+</div></section><section><h3>probar PalindromosAP <small>linea 34</small></h3><pre>&quot;abba&quot;                 ACEPTA   acepta en el estado final fin
+&quot;abab&quot;                 RECHAZA  ninguna rama acepta (22 configuraciones exploradas)</pre></section><section><h3>traza PalindromosAP con &quot;abba&quot; <small>linea 35</small></h3><pre>  0. (inicio, abba, Z0)
+  1. (ciclo, abba, S Z0)
+  2. (ciclo, abba, a S a Z0)
+  3. (ciclo, bba, S a Z0)
+  4. (ciclo, bba, b S b a Z0)
+  5. (ciclo, ba, S b a Z0)
+  6. (ciclo, ba, b a Z0)
+  7. (ciclo, a, a Z0)
+  8. (ciclo, ε, Z0)
+  9. (fin, ε, Z0)
+resultado: ACEPTA (acepta en el estado final fin)</pre></section>
+<details><summary>Programa fuente</summary><pre># Gramaticas libres de contexto: LL(1), analisis predictivo, Earley y conversion a AP
+
+# Expresiones aritmeticas con recursion izquierda: NO es LL(1)
+gramatica Expr {
+    E -&gt; E &#x27;+&#x27; T | T
+    T -&gt; T &#x27;*&#x27; F | F
+    F -&gt; &#x27;(&#x27; E &#x27;)&#x27; | i
+}
+
+# La misma gramatica sin recursion izquierda: SI es LL(1)
+gramatica ExprLL {
+    E  -&gt; T E2
+    E2 -&gt; &#x27;+&#x27; T E2 | ε
+    T  -&gt; F T2
+    T2 -&gt; &#x27;*&#x27; F T2 | ε
+    F  -&gt; &#x27;(&#x27; E &#x27;)&#x27; | i
+}
+
+describir ExprLL
+ll1 Expr
+ll1 ExprLL
+analizar ExprLL con &quot;i+i*i&quot;
+analizar ExprLL con &quot;i+*i&quot;
+
+probar Expr con &quot;i&quot;, &quot;i+i*i&quot;, &quot;(i+i)*i&quot;, &quot;i+&quot;, &quot;()&quot;
+
+# Palindromos de longitud par: libre de contexto pero no regular
+gramatica Palindromos {
+    S -&gt; a S a | b S b | ε
+}
+
+probar Palindromos con &quot;&quot;, &quot;abba&quot;, &quot;abab&quot;, &quot;baab&quot;
+convertir Palindromos en ap como PalindromosAP
+probar PalindromosAP con &quot;abba&quot;, &quot;abab&quot;
+traza PalindromosAP con &quot;abba&quot;
+</pre></details>
+
+</body></html>

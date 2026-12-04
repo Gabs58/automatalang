@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>AutómataLang — 08_generar_codigo.aut</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1f23}
+h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
+ul.diag{list-style:none;padding:0} ul.diag li{padding:.35rem .6rem;border-left:4px solid;margin:.3rem 0;background:#fafafa}
+li.error{border-color:#c62828} li.advertencia{border-color:#ef8f00} li.nota{border-color:#00838f} li.ok{border-color:#2e7d32}
+section{border:1px solid #e3e3e3;border-radius:10px;padding:.4rem 1rem 1rem;margin:1rem 0}
+h3 small{color:#888;font-weight:normal;font-size:.8rem}
+pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.grafo{text-align:center;overflow:auto} .grafo svg{max-width:100%;height:auto}
+</style></head><body>
+<h1>AutómataLang</h1><p class="sub">08_generar_codigo.aut · ejecutado</p>
+<h2>Diagnosticos</h2><ul class="diag"><li class="ok">sin errores ni advertencias</li></ul>
+<h2>Resultados</h2><section><h3>generar (pendiente) <small>linea 14</small></h3><pre>⚠ la generacion de codigo en python esta pendiente: ver docs/TAREAS.md, tarea 3</pre></section><section><h3>generar (pendiente) <small>linea 15</small></h3><pre>⚠ la generacion de codigo en javascript esta pendiente: ver docs/TAREAS.md, tarea 3</pre></section>
+<details><summary>Programa fuente</summary><pre># Tarea 3: traductor a Python y JavaScript (pendiente de implementar)
+
+afd ParUnos {
+    alfabeto: {0, 1}
+    estados: {par, impar}
+    inicial: par
+    finales: {par}
+    transiciones {
+        (par, 0) -&gt; par   (par, 1) -&gt; impar
+        (impar, 0) -&gt; impar   (impar, 1) -&gt; par
+    }
+}
+
+generar ParUnos en python
+generar ParUnos en javascript archivo &quot;par_unos.js&quot;
+</pre></details>
+
+</body></html>

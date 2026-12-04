@@ -1,0 +1,51 @@
+02_afnd_a_afd_minimo.aut:22:4: advertencia: estados inalcanzables en 'Manual': s4
+
+── probar TerminaAB  (linea 15)
+   "ab"                   ACEPTA   estados finales alcanzados: {q2}
+   "aab"                  ACEPTA   estados finales alcanzados: {q2}
+   "abb"                  RECHAZA  ningun estado activo es final
+   "babab"                ACEPTA   estados finales alcanzados: {q2}
+   ε (cadena vacia)       RECHAZA  ningun estado activo es final
+
+── traza TerminaAB con "aab"  (linea 16)
+     0. inicio: clausura-ε(q0) = {q0}
+     1. leer 'a' -> {q0,q1}
+     2. leer 'a' -> {q0,q1}
+     3. leer 'b' -> {q0,q2}
+   resultado: ACEPTA (estados finales alcanzados: {q2})
+
+── convertir TerminaAB en afd TerminaAB_D  (linea 18)
+   construccion de subconjuntos: 3 estados → 3 estados
+   
+     | estado  | a       | b
+   → | {q0}    | {q0,q1} | {q0}
+     | {q0,q1} | {q0,q1} | {q0,q2}
+   * | {q0,q2} | {q0,q1} | {q0}
+
+── minimizar TerminaAB_D como TerminaAB_Min  (linea 19)
+   particion en clases de equivalencia: 3 estados → 3 estados
+     el AFD ya era minimo: no hay estados equivalentes
+   
+     | estado  | a       | b
+   → | {q0}    | {q0,q1} | {q0}
+     | {q0,q1} | {q0,q1} | {q0,q2}
+   * | {q0,q2} | {q0,q1} | {q0}
+
+── minimizar Manual como ManualMin  (linea 36)
+   particion en clases de equivalencia: 5 estados → 3 estados
+     [s0,s3] = {s0, s3}
+   
+     | estado  | a  | b
+   → | [s0,s3] | s1 | [s0,s3]
+     | s1      | s1 | s2
+   * | s2      | s1 | [s0,s3]
+
+── equivalentes TerminaAB_Min, ManualMin  (linea 37)
+   SI: 'TerminaAB_Min' y 'ManualMin' reconocen el mismo lenguaje
+
+── equivalentes TerminaAB, ManualMin  (linea 38)
+   SI: 'TerminaAB' y 'ManualMin' reconocen el mismo lenguaje
+
+── equivalentes TerminaAB, TerminaB  (linea 50)
+   NO: la cadena mas corta que los distingue es "b"
+   solo 'TerminaB' la acepta

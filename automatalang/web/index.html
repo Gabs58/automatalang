@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutómataLang</title>
+<style>
+  :root {
+    --fondo: #f4f5f7;
+    --panel: #ffffff;
+    --borde: #dfe1e6;
+    --texto: #1d1f23;
+    --suave: #6b7280;
+    --acento: #3949ab;
+    --error: #c62828;
+    --advertencia: #e08600;
+    --nota: #00838f;
+    --ok: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; color: var(--texto); background: var(--fondo); height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: .8rem; padding: .6rem 1rem; background: var(--panel); border-bottom: 1px solid var(--borde); }
+  header h1 { font-size: 1.15rem; margin: 0 1rem 0 0; }
+  header h1 span { color: var(--acento); }
+  select, button { font: inherit; font-size: .9rem; padding: .4rem .7rem; border-radius: 6px; border: 1px solid var(--borde); background: var(--panel); }
+  button.ejecutar { background: var(--acento); color: white; border-color: var(--acento); font-weight: 600; cursor: pointer; }
+  button.ejecutar:disabled { opacity: .6; cursor: wait; }
+  #estado { margin-left: auto; font-size: .85rem; color: var(--suave); }
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--borde); min-height: 0; }
+  .columna { background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+  .titulo-columna { padding: .45rem 1rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); border-bottom: 1px solid var(--borde); }
+  .editor { flex: 1; display: flex; min-height: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; }
+  #numeros { padding: .6rem .5rem; text-align: right; color: #a0a4ab; background: #fafbfc; border-right: 1px solid var(--borde); overflow: hidden; user-select: none; white-space: pre; }
+  #codigo { flex: 1; border: 0; outline: 0; resize: none; padding: .6rem .8rem; font: inherit; line-height: inherit; white-space: pre; overflow: auto; tab-size: 4; }
+  #resultados { flex: 1; overflow: auto; padding: .8rem 1rem 2rem; }
+  ul.diagnosticos { list-style: none; padding: 0; margin: 0 0 1rem; }
+  ul.diagnosticos li { padding: .4rem .6rem; border-left: 4px solid; margin: .3rem 0; background: #fafafa; font-size: .88rem; cursor: pointer; }
+  ul.diagnosticos li:hover { background: #f0f1f4; }
+  li.error { border-color: var(--error); } li.advertencia { border-color: var(--advertencia); } li.nota { border-color: var(--nota); }
+  li b { text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; margin-right: .4rem; }
+  li.error b { color: var(--error); } li.advertencia b { color: var(--advertencia); } li.nota b { color: var(--nota); }
+  .bloque { border: 1px solid var(--borde); border-radius: 8px; margin-bottom: .9rem; overflow: hidden; }
+  .bloque h3 { margin: 0; padding: .5rem .8rem; font-size: .92rem; background: #f8f9fb; border-bottom: 1px solid var(--borde); }
+  .bloque h3 small { font-weight: normal; color: var(--suave); margin-left: .4rem; }
+  .bloque pre { margin: 0; padding: .7rem .8rem; font-size: 12.5px; overflow: auto; }
+  .grafo { text-align: center; padding: .5rem; border-top: 1px dashed var(--borde); overflow: auto; }
+  .grafo svg { max-width: 100%; height: auto; }
+  .vacio { color: var(--suave); text-align: center; margin-top: 3rem; }
+  .aviso-ok { color: var(--ok); font-weight: 600; margin-bottom: .8rem; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Autómata<span>Lang</span></h1>
+  <select id="ejemplos"><option value="">Cargar ejemplo…</option></select>
+  <button class="ejecutar" id="ejecutar" title="Ctrl + Enter">▶ Ejecutar</button>
+  <span id="estado">Ctrl + Enter para ejecutar</span>
+</header>
+<main>
+  <section class="columna">
+    <div class="titulo-columna">Programa</div>
+    <div class="editor">
+      <div id="numeros">1</div>
+      <textarea id="codigo" spellcheck="false"></textarea>
+    </div>
+  </section>
+  <section class="columna">
+    <div class="titulo-columna">Diagnósticos y resultados</div>
+    <div id="resultados"><p class="vacio">Escribe un programa o carga un ejemplo y presiona Ejecutar.</p></div>
+  </section>
+</main>
+<script src="/viz.js"></script>
+<script>
+  var editor = document.getElementById("codigo");
+  var numeros = document.getElementById("numeros");
+  var botonEjecutar = document.getElementById("ejecutar");
+  var selectorEjemplos = document.getElementById("ejemplos");
+  var panelResultados = document.getElementById("resultados");
+  var etiquetaEstado = document.getElementById("estado");
+  var ejemplos = [];
+  var motorViz = null;
+
+  Viz.instance().then(function (viz) { motorViz = viz; });
+
+  function actualizarNumeros() {
+    var cantidad = editor.value.split("\n").length;
+    var texto = "";
+    for (var numero = 1; numero <= cantidad; numero++) {
+      texto += numero + "\n";
+    }
+    numeros.textContent = texto;
+  }
+
+  function escaparHtml(texto) {
+    var div = document.createElement("div");
+    div.textContent = texto;
+    return div.innerHTML;
+  }
+
+  function irALinea(linea) {
+    var lineas = editor.value.split("\n");
+    var inicio = 0;
+    for (var indice = 0; indice < linea - 1; indice++) {
+      inicio += lineas[indice].length + 1;
+    }
+    var fin = inicio + (lineas[linea - 1] || "").length;
+    editor.focus();
+    editor.setSelectionRange(inicio, fin);
+    var alturaLinea = parseFloat(getComputedStyle(editor).lineHeight);
+    editor.scrollTop = Math.max(0, (linea - 5) * alturaLinea);
+  }
+
+  function dibujarDiagnosticos(diagnosticos, contenedor) {
+    if (diagnosticos.length === 0) {
+      return;
+    }
+    var lista = document.createElement("ul");
+    lista.className = "diagnosticos";
+    diagnosticos.forEach(function (diagnostico) {
+      var elemento = document.createElement("li");
+      elemento.className = diagnostico.gravedad;
+      elemento.innerHTML = "<b>" + diagnostico.gravedad + "</b>linea " + diagnostico.linea + ":" + diagnostico.columna + " — " + escaparHtml(diagnostico.mensaje);
+      elemento.addEventListener("click", function () { irALinea(diagnostico.linea); });
+      lista.appendChild(elemento);
+    });
+    contenedor.appendChild(lista);
+  }
+
+  function dibujarBloque(bloque, contenedor) {
+    var tarjeta = document.createElement("div");
+    tarjeta.className = "bloque";
+    tarjeta.innerHTML = "<h3>" + escaparHtml(bloque.titulo) + "<small>linea " + bloque.linea + "</small></h3><pre>" + escaparHtml(bloque.lineas.join("\n")) + "</pre>";
+    if (bloque.dot && motorViz) {
+      var grafo = document.createElement("div");
+      grafo.className = "grafo";
+      grafo.appendChild(motorViz.renderSVGElement(bloque.dot));
+      tarjeta.appendChild(grafo);
+    }
+    contenedor.appendChild(tarjeta);
+  }
+
+  function mostrarResultado(resultado) {
+    panelResultados.innerHTML = "";
+    dibujarDiagnosticos(resultado.diagnosticos, panelResultados);
+    if (resultado.tiene_errores) {
+      var cantidad = resultado.diagnosticos.filter(function (d) { return d.gravedad === "error"; }).length;
+      etiquetaEstado.textContent = cantidad + " error(es): el programa no se ejecutó";
+      return;
+    }
+    if (resultado.diagnosticos.length === 0) {
+      var aviso = document.createElement("div");
+      aviso.className = "aviso-ok";
+      aviso.textContent = "✓ sin errores ni advertencias";
+      panelResultados.appendChild(aviso);
+    }
+    resultado.bloques.forEach(function (bloque) { dibujarBloque(bloque, panelResultados); });
+    if (resultado.bloques.length === 0) {
+      panelResultados.insertAdjacentHTML("beforeend", '<p class="vacio">El programa es válido pero no tiene comandos (probar, graficar, ...).</p>');
+    }
+    etiquetaEstado.textContent = "ejecutado: " + resultado.bloques.length + " resultado(s)";
+  }
+
+  function ejecutar() {
+    botonEjecutar.disabled = true;
+    etiquetaEstado.textContent = "ejecutando…";
+    fetch("/api/ejecutar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo: editor.value })
+    })
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(mostrarResultado)
+      .catch(function () { etiquetaEstado.textContent = "no se pudo contactar al servidor"; })
+      .finally(function () { botonEjecutar.disabled = false; });
+  }
+
+  function cargarEjemplos() {
+    fetch("/api/ejemplos")
+      .then(function (respuesta) { return respuesta.json(); })
+      .then(function (lista) {
+        ejemplos = lista;
+        lista.forEach(function (ejemplo, indice) {
+          var opcion = document.createElement("option");
+          opcion.value = indice;
+          opcion.textContent = ejemplo.nombre;
+          selectorEjemplos.appendChild(opcion);
+        });
+        if (lista.length > 0) {
+          editor.value = lista[0].codigo;
+          actualizarNumeros();
+        }
+      });
+  }
+
+  selectorEjemplos.addEventListener("change", function () {
+    if (selectorEjemplos.value === "") {
+      return;
+    }
+    editor.value = ejemplos[Number(selectorEjemplos.value)].codigo;
+    editor.scrollTop = 0;
+    actualizarNumeros();
+    ejecutar();
+  });
+
+  editor.addEventListener("input", actualizarNumeros);
+  editor.addEventListener("scroll", function () { numeros.scrollTop = editor.scrollTop; });
+  editor.addEventListener("keydown", function (evento) {
+    if (evento.key === "Enter" && (evento.ctrlKey || evento.metaKey)) {
+      evento.preventDefault();
+      ejecutar();
+    }
+    if (evento.key === "Tab") {
+      evento.preventDefault();
+      var inicio = editor.selectionStart;
+      editor.setRangeText("    ", inicio, editor.selectionEnd, "end");
+      actualizarNumeros();
+    }
+  });
+  botonEjecutar.addEventListener("click", ejecutar);
+
+  cargarEjemplos();
+</script>
+</body>
+</html>

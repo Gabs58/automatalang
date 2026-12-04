@@ -1,0 +1,50 @@
+# Cadenas sobre {a, b} que terminan en "ab"
+
+afnd TerminaAB {
+    alfabeto: {a, b}
+    estados: {q0, q1, q2}
+    inicial: q0
+    finales: {q2}
+    transiciones {
+        (q0, {a, b}) -> q0
+        (q0, a) -> q1
+        (q1, b) -> q2
+    }
+}
+
+probar TerminaAB con "ab", "aab", "abb", "babab", ""
+traza TerminaAB con "aab"
+
+convertir TerminaAB en afd como TerminaAB_D
+minimizar TerminaAB_D como TerminaAB_Min
+
+# Un AFD hecho a mano con estados redundantes
+afd Manual {
+    alfabeto: {a, b}
+    estados: {s0, s1, s2, s3, s4}
+    inicial: s0
+    finales: {s2, s4}
+    transiciones {
+        (s0, a) -> s1    (s0, b) -> s3
+        (s1, a) -> s1    (s1, b) -> s2
+        (s2, a) -> s1    (s2, b) -> s3
+        (s3, a) -> s1    (s3, b) -> s3
+        (s4, a) -> s1    (s4, b) -> s3
+    }
+}
+
+minimizar Manual como ManualMin
+equivalentes TerminaAB_Min, ManualMin
+equivalentes TerminaAB, ManualMin
+
+afd TerminaB {
+    alfabeto: {a, b}
+    estados: {x, y}
+    inicial: x
+    finales: {y}
+    transiciones {
+        (x, a) -> x   (x, b) -> y
+        (y, a) -> x   (y, b) -> y
+    }
+}
+equivalentes TerminaAB, TerminaB

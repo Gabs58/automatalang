@@ -1,0 +1,56 @@
+07_operaciones.aut:3:4: nota: estados sin camino a un final en 'EmpiezaA': x
+
+── regex → afnd TerminaB  (linea 15)
+   expresion: (a|b)*b
+   construccion de Thompson: 10 estados, 12 transiciones
+
+── union EmpiezaA, TerminaB como AoB  (linea 17)
+   5 estados, 10 transiciones
+   
+     | estado | a      | b
+   → | (i,D0) | (s,D1) | (x,D2)
+   * | (s,D1) | (s,D1) | (s,D2)
+   * | (x,D2) | (x,D1) | (x,D2)
+   * | (s,D2) | (s,D1) | (s,D2)
+     | (x,D1) | (x,D1) | (x,D2)
+
+── interseccion EmpiezaA, TerminaB como AyB  (linea 18)
+   5 estados, 10 transiciones
+   
+     | estado | a      | b
+   → | (i,D0) | (s,D1) | (x,D2)
+     | (s,D1) | (s,D1) | (s,D2)
+     | (x,D2) | (x,D1) | (x,D2)
+   * | (s,D2) | (s,D1) | (s,D2)
+     | (x,D1) | (x,D1) | (x,D2)
+
+── complemento EmpiezaA como NoEmpiezaA  (linea 19)
+   3 estados, 6 transiciones
+   
+      | estado | a | b
+   →* | i      | s | x
+      | s      | s | s
+   *  | x      | x | x
+
+── complemento NoEmpiezaA como DobleComplemento  (linea 20)
+   3 estados, 6 transiciones
+   
+     | estado | a | b
+   → | i      | s | x
+   * | s      | s | s
+     | x      | x | x
+
+── equivalentes EmpiezaA, DobleComplemento  (linea 21)
+   SI: 'EmpiezaA' y 'DobleComplemento' reconocen el mismo lenguaje
+
+── concatenar EmpiezaA, TerminaB como AluegoB  (linea 22)
+   13 estados, 19 transiciones
+
+── estrella TerminaB como VariasB  (linea 23)
+   11 estados, 14 transiciones
+
+── probar AyB  (linea 25)
+   "ab"                   ACEPTA   termina en (s,D2), final
+   "aab"                  ACEPTA   termina en (s,D2), final
+   "ba"                   RECHAZA  termina en (x,D1), no final
+   "aba"                  RECHAZA  termina en (s,D1), no final

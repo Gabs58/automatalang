@@ -1,0 +1,32 @@
+── probar Incrementar  (linea 20)
+   "1011"                 ACEPTA   se detiene en el estado final fin; cinta: 1100
+   "111"                  ACEPTA   se detiene en el estado final fin; cinta: 1000
+   "0"                    ACEPTA   se detiene en el estado final fin; cinta: 1
+
+── traza Incrementar con "11"  (linea 21)
+     0. [derecha]1 1
+     1. 1 [derecha]1
+     2. 1 1 [derecha]_
+     3. 1 [acarreo]1 _
+     4. [acarreo]1 0 _
+     5. [acarreo]_ 0 0 _
+     6. [fin]1 0 0 _
+   resultado: ACEPTA (se detiene en el estado final fin; cinta: 100)
+
+── describir Incrementar  (linea 22)
+   Incrementar: maquina de Turing
+     Q  = {derecha, acarreo, fin}
+     Σ  = {0, 1}
+     Γ  = {0, 1, _}   blanco = _
+     q0 = derecha
+     F  = {fin}
+     δ:
+       δ(derecha, 0) = (derecha, 0, D)
+       δ(derecha, 1) = (derecha, 1, D)
+       δ(derecha, _) = (acarreo, _, I)
+       δ(acarreo, 1) = (acarreo, 0, I)
+       δ(acarreo, 0) = (fin, 1, N)
+       δ(acarreo, _) = (fin, 1, N)
+
+── graficar Incrementar  (linea 23)
+   3 estados, 6 transiciones

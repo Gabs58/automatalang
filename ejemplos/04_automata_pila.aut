@@ -1,0 +1,38 @@
+# Lenguaje { a^n b^n | n >= 1 } y parentesis balanceados
+
+ap AnBn {
+    alfabeto: {a, b}
+    estados: {q0, q1, q2}
+    inicial: q0
+    finales: {q2}
+    pila: {Z, A}
+    fondo: Z
+    transiciones {
+        (q0, a, Z) -> (q0, AZ)
+        (q0, a, A) -> (q0, AA)
+        (q0, b, A) -> (q1, ε)
+        (q1, b, A) -> (q1, ε)
+        (q1, ε, Z) -> (q2, Z)
+    }
+}
+
+probar AnBn con "ab", "aaabbb", "aabbb", "abab", ""
+traza AnBn con "aabb"
+
+ap Parentesis {
+    alfabeto: {'(', ')'}
+    estados: {q}
+    inicial: q
+    pila: {Z, P}
+    fondo: Z
+    acepta por pila vacia
+    transiciones {
+        (q, '(', Z) -> (q, PZ)
+        (q, '(', P) -> (q, PP)
+        (q, ')', P) -> (q, ε)
+        (q, ε, Z) -> (q, ε)
+    }
+}
+
+probar Parentesis con "()", "(()())", "(()", ")("
+graficar AnBn

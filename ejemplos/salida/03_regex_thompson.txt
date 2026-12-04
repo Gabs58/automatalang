@@ -1,0 +1,52 @@
+── regex → afnd Contiene01  (linea 3)
+   expresion: (0|1)*01(0|1)*
+   construccion de Thompson: 20 estados, 25 transiciones
+
+── probar Contiene01  (linea 5)
+   "01"                   ACEPTA   estados finales alcanzados: {r19}
+   "1100"                 RECHAZA  ningun estado activo es final
+   "10"                   RECHAZA  ningun estado activo es final
+   "0010"                 ACEPTA   estados finales alcanzados: {r19}
+
+── convertir Contiene01 en afd Contiene01_D  (linea 6)
+   construccion de subconjuntos: 20 estados → 7 estados
+     D0 = {r0,r2,r4,r6,r7,r8}
+     D1 = {r0,r1,r2,r4,r5,r7,r8,r9,r10}
+     D2 = {r0,r2,r3,r4,r5,r7,r8}
+     D3 = {r0,r2,r3,r4,r5,r7,r8,r11,r12,r14,r16,r18,r19}
+     D4 = {r0,r1,r2,r4,r5,r7,r8,r9,r10,r12,r13,r14,r16,r17,r19}
+     D5 = {r0,r2,r3,r4,r5,r7,r8,r12,r14,r15,r16,r17,r19}
+     D6 = {r0,r2,r3,r4,r5,r7,r8,r11,r12,r14,r15,r16,r17,r18,r19}
+   
+     | estado | 0  | 1
+   → | D0     | D1 | D2
+     | D1     | D1 | D3
+     | D2     | D1 | D2
+   * | D3     | D4 | D5
+   * | D4     | D4 | D6
+   * | D5     | D4 | D5
+   * | D6     | D4 | D5
+
+── minimizar Contiene01_D como Contiene01_Min  (linea 7)
+   particion en clases de equivalencia: 7 estados → 3 estados
+     [D0,D2] = {D0, D2}
+     [D3,D4,D5,D6] = {D3, D4, D5, D6}
+   
+     | estado        | 0             | 1
+   → | [D0,D2]       | D1            | [D0,D2]
+     | D1            | D1            | [D3,D4,D5,D6]
+   * | [D3,D4,D5,D6] | [D3,D4,D5,D6] | [D3,D4,D5,D6]
+
+── graficar Contiene01  (linea 8)
+   20 estados, 25 transiciones
+
+── regex → afnd Identificador  (linea 10)
+   expresion: l(l|d)*
+   construccion de Thompson: 10 estados, 12 transiciones
+
+── regex → afnd Identificador2  (linea 11)
+   expresion: l(l*d*)*
+   construccion de Thompson: 12 estados, 17 transiciones
+
+── equivalentes Identificador, Identificador2  (linea 12)
+   SI: 'Identificador' y 'Identificador2' reconocen el mismo lenguaje

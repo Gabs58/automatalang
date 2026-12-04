@@ -1,0 +1,35 @@
+# Gramaticas libres de contexto: LL(1), analisis predictivo, Earley y conversion a AP
+
+# Expresiones aritmeticas con recursion izquierda: NO es LL(1)
+gramatica Expr {
+    E -> E '+' T | T
+    T -> T '*' F | F
+    F -> '(' E ')' | i
+}
+
+# La misma gramatica sin recursion izquierda: SI es LL(1)
+gramatica ExprLL {
+    E  -> T E2
+    E2 -> '+' T E2 | ε
+    T  -> F T2
+    T2 -> '*' F T2 | ε
+    F  -> '(' E ')' | i
+}
+
+describir ExprLL
+ll1 Expr
+ll1 ExprLL
+analizar ExprLL con "i+i*i"
+analizar ExprLL con "i+*i"
+
+probar Expr con "i", "i+i*i", "(i+i)*i", "i+", "()"
+
+# Palindromos de longitud par: libre de contexto pero no regular
+gramatica Palindromos {
+    S -> a S a | b S b | ε
+}
+
+probar Palindromos con "", "abba", "abab", "baab"
+convertir Palindromos en ap como PalindromosAP
+probar PalindromosAP con "abba", "abab"
+traza PalindromosAP con "abba"

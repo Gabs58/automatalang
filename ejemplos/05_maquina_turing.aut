@@ -1,0 +1,23 @@
+# Suma 1 a un numero binario
+
+mt Incrementar {
+    alfabeto: {0, 1}
+    cinta: {0, 1, _}
+    blanco: _
+    estados: {derecha, acarreo, fin}
+    inicial: derecha
+    finales: {fin}
+    transiciones {
+        (derecha, 0) -> (derecha, 0, D)
+        (derecha, 1) -> (derecha, 1, D)
+        (derecha, _) -> (acarreo, _, I)
+        (acarreo, 1) -> (acarreo, 0, I)
+        (acarreo, 0) -> (fin, 1, N)
+        (acarreo, _) -> (fin, 1, N)
+    }
+}
+
+probar Incrementar con "1011", "111", "0"
+traza Incrementar con "11"
+describir Incrementar
+graficar Incrementar

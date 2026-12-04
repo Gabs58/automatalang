@@ -1,0 +1,239 @@
+==================================================================
+ AUTOMATALANG - INSTRUCCIONES PARA EL EQUIPO
+ Proyecto final - Lenguajes de Programacion 2026-2 - UNAL
+ Entrega y sustentacion: 14 de diciembre de 2026
+==================================================================
+
+------------------------------------------------------------------
+1. QUE ES EL PROYECTO (en 30 segundos)
+------------------------------------------------------------------
+AutomataLang es un lenguaje de proposito especifico (DSL) para escribir
+automatas y gramaticas con la notacion de clase y trabajar con ellos:
+
+    afd ParUnos {
+        alfabeto: {0, 1}
+        estados: {par, impar}
+        inicial: par
+        finales: {par}
+        transiciones {
+            (par, 0) -> par     (par, 1) -> impar
+            (impar, 0) -> impar (impar, 1) -> par
+        }
+    }
+    probar ParUnos con "11", "101"
+
+Tiene las fases de un procesador de lenguaje, como pide la materia:
+  1. Lexico y sintactico con ANTLR  (grammar/AutomataLang.g4 y Regex.g4)
+  2. Analisis semantico con tabla de simbolos (automatalang/semantica.py)
+  3. Representacion intermedia (lista de instrucciones validadas)
+  4. Interprete (automatalang/interprete.py)
+
+Se corre en localhost con una interfaz web para la demo.
+
+------------------------------------------------------------------
+2. LO QUE YA ESTA HECHO
+------------------------------------------------------------------
+[x] Gramatica ANTLR del lenguaje + gramatica de expresiones regulares
+[x] Automatas: AFD, AFND con ε, automatas de pila, maquinas de Turing
+[x] Regex -> AFND por construccion de Thompson
+[x] Comandos: probar, traza, convertir (subconjuntos), minimizar,
+    equivalentes (con la cadena mas corta que los distingue),
+    graficar, describir
+[x] Analisis semantico: estados no declarados (con sugerencia), AFD no
+    deterministas, simbolos fuera del alfabeto, errores de maquinas de
+    Turing, comandos sobre el tipo equivocado, cadenas invalidas,
+    estados inalcanzables, etc. Errores en espanol con linea y columna.
+[x] GRAMATICAS LIBRES DE CONTEXTO (la mejora mas dificil):
+      - definir gramaticas:  gramatica G { S -> a S b | ε }
+      - semantico: no terminales mal escritos, inutiles, inalcanzables,
+        lenguaje vacio, recursion izquierda directa e indirecta
+      - ll1 G: anulables, PRIMEROS, SIGUIENTES, tabla LL(1) y conflictos
+      - analizar G con "...": analisis predictivo con la pila paso a paso
+      - probar G con ...: pertenencia con el algoritmo de Earley
+      - convertir G en ap como P: gramatica -> automata de pila
+[x] Operaciones entre lenguajes: union, interseccion, complemento,
+    concatenar, estrella
+[x] Interfaz web en localhost (editor, ejemplos, diagnosticos que llevan
+    a la linea del error, grafos)
+[x] Reporte HTML y salida de consola
+[x] 9 ejemplos .aut y 62 pruebas automaticas
+[x] GitHub: integracion continua, plantillas de issues y PR, guia
+
+------------------------------------------------------------------
+3. LO QUE FALTA
+------------------------------------------------------------------
+Cada tarea ya tiene el archivo con las funciones vacias, la conexion con
+el resto del programa y las pruebas listas. Solo hay que escribir la
+logica. Las dos se programan en Python.
+
+COMPANERO 1 - TAREA 2: CHEQUEOS SEMANTICOS            dificultad: baja-media
+  Archivo:  automatalang/chequeos.py
+  Pruebas:  clase PruebasTarea2Chequeos en pruebas/test_tareas.py
+  Rama:     tarea/chequeos
+  Hay que llenar 4 funciones:
+    - pares_de_estados_equivalentes(afd)   -> [("y", "z"), ...]
+    - ap_es_determinista(ap)               -> True / False
+    - estados_que_nunca_se_detienen(mt)    -> ["s", ...]
+    - cadenas_repetidas(cadenas)           -> ["ab", ...]
+  Los mensajes que ve el usuario ya estan escritos en semantica.py.
+  Pistas detalladas en docs/TAREAS.md.
+
+COMPANERO 2 - TAREA 3: TRADUCTOR A PYTHON Y JAVASCRIPT  dificultad: baja-media
+  Archivo:  automatalang/generador.py
+  Pruebas:  clase PruebasTarea3Generador en pruebas/test_tareas.py
+  Ejemplo:  ejemplos/08_generar_codigo.aut
+  Rama:     tarea/generador
+  Hay que llenar 2 funciones. Cada una recibe un AFD y DEVUELVE UN TEXTO
+  con codigo fuente que define acepta(cadena):
+    - generar_python(afd)
+    - generar_javascript(afd)
+  Del AFD solo se necesita: afd.inicial, afd.finales y afd.delta
+  (diccionario {(estado, simbolo): destino}).
+  Para la prueba de JavaScript conviene tener Node.js; si no esta
+  instalado, esa prueba se omite sola.
+
+TODOS
+  [ ] Confirmar con el profesor que acepta un DSL propio (el PDF de
+      lineamientos habla de herramientas sobre lenguajes existentes)
+  [ ] Presentacion de 5 minutos: introduccion (motivacion, antecedentes,
+      objetivo), propuesta, implementacion, pruebas, conclusiones y
+      referencias
+  [ ] Guion de la demo de 3 minutos (ver seccion 7)
+  [ ] Empaquetar la entrega (ver seccion 8)
+
+------------------------------------------------------------------
+4. PREPARAR EL COMPUTADOR (una sola vez)
+------------------------------------------------------------------
+Necesitan Python 3.10 o superior y Git.
+
+  git clone https://github.com/USUARIO/automatalang.git
+  cd automatalang
+  python -m venv .venv
+  .venv\Scripts\activate          (Windows)
+  source .venv/bin/activate       (Linux / Mac)
+  pip install -r requirements.txt
+
+Comprobar que todo funciona:
+
+  python -m unittest discover -s pruebas -t .
+
+  La ultima linea debe decir:  OK (skipped=8)
+  Las 8 pruebas omitidas son las de las tareas 2 y 3.
+
+Abrir la interfaz web:
+
+  python -m automatalang --servidor
+
+  Se abre http://localhost:8000. Prueben los ejemplos del menu.
+
+NO hace falta instalar ANTLR ni Java: el parser ya viene generado.
+
+------------------------------------------------------------------
+5. COMO TRABAJAR CADA TAREA (paso a paso)
+------------------------------------------------------------------
+  1. Actualizar y crear la rama:
+       git checkout main
+       git pull
+       git checkout -b tarea/chequeos            (o tarea/generador)
+
+  2. Activar las pruebas: en pruebas/test_tareas.py borrar la linea
+       @unittest.skip("tarea 2 pendiente: ...")
+     que esta justo encima de su clase de pruebas.
+
+  3. Programar en su archivo (chequeos.py o generador.py) hasta que pase:
+       python -m unittest pruebas.test_tareas -v
+
+  4. Correr TODAS las pruebas para no romper nada:
+       python -m unittest discover -s pruebas -t .
+
+  5. Probarlo en la interfaz web con un ejemplo propio.
+
+  6. Subir:
+       git add automatalang/chequeos.py pruebas/test_tareas.py
+       git commit -m "Detecta estados equivalentes en AFD"
+       git push -u origin tarea/chequeos
+
+  7. En GitHub: abrir el Pull Request hacia main, escribir "Cierra #N"
+     (el numero del issue) y pedir revision a otro integrante.
+     GitHub corre las pruebas solo; si sale una X roja, hay que revisar.
+
+Reglas del codigo:
+  - Sin comentarios: los nombres de variables y funciones explican.
+  - Nombres en espanol, como el resto del proyecto.
+  - Funciones cortas, ciclos claros. Que lo puedan explicar en voz alta.
+  - Nadie sube directo a main: todo entra por Pull Request.
+
+------------------------------------------------------------------
+6. MAPA DEL CODIGO (para entender lo que ya existe)
+------------------------------------------------------------------
+  grammar/AutomataLang.g4      gramatica del lenguaje (ANTLR)
+  grammar/Regex.g4             gramatica de las expresiones regulares
+  automatalang/parser/         generado por ANTLR, NO editar a mano
+  automatalang/compilador.py   une las fases: parser -> semantico -> interprete
+  automatalang/semantica.py    analisis semantico y tabla de simbolos
+  automatalang/interprete.py   ejecuta cada comando
+  automatalang/automatas.py    clases AFD, AFND, AP, MT y su simulacion
+  automatalang/algoritmos.py   subconjuntos, minimizacion, equivalencia
+  automatalang/gramaticas.py   PRIMEROS, SIGUIENTES, LL(1), Earley, GLC->AP
+  automatalang/operaciones.py  union, interseccion, complemento, ...
+  automatalang/regex.py        regex -> AFND (Thompson)
+  automatalang/chequeos.py     TAREA 2
+  automatalang/generador.py    TAREA 3
+  automatalang/servidor.py     servidor web local
+  automatalang/web/index.html  pagina de la interfaz
+  ejemplos/                    programas .aut de ejemplo
+  pruebas/                     pruebas automaticas
+  docs/TAREAS.md               detalle de las tareas
+  CONTRIBUTING.md              flujo de trabajo con Git
+
+------------------------------------------------------------------
+7. REPARTO DE LA SUSTENTACION (propuesta)
+------------------------------------------------------------------
+Cada uno explica lo que conoce mejor (5 min en total):
+  - Integrante 1: motivacion, el lenguaje, gramatica ANTLR, gramaticas
+    libres de contexto y LL(1).
+  - Companero 1: analisis semantico y tabla de simbolos, incluidos sus
+    chequeos nuevos.
+  - Companero 2: interprete y traductor (su generador de codigo),
+    pruebas y conclusiones.
+
+Guion de la demo (3 min) en http://localhost:8000:
+  1. Cargar 01_afd_basico: describir, probar y traza.
+  2. Introducir un error (un estado mal escrito), mostrar el mensaje en
+     espanol con la sugerencia, hacer clic en el error y corregirlo.
+  3. Cargar 02_afnd_a_afd_minimo: subconjuntos, minimizacion y
+     "equivalentes" con la cadena que los distingue.
+  4. Cargar 09_gramaticas: tabla LL(1) con conflictos por recursion
+     izquierda, la version LL(1) y el analisis predictivo paso a paso.
+  5. Cargar 08_generar_codigo: mostrar el codigo Python generado.
+
+------------------------------------------------------------------
+8. ANTES DE ENTREGAR
+------------------------------------------------------------------
+  1. Todas las ramas fusionadas en main y las pruebas en verde.
+  2. Regenerar las salidas de los ejemplos:
+       sh scripts/regenerar_salidas.sh
+  3. Guardar la presentacion en docs/ y hacer commit.
+  4. Crear el zip con el nombre que piden los lineamientos:
+       sh scripts/empaquetar.sh usuario1 usuario2 usuario3
+     (genera AutomataLang_usuario1_usuario2_usuario3.zip)
+
+En Windows sin "sh": usen Git Bash, que viene con Git.
+
+------------------------------------------------------------------
+9. PREGUNTAS FRECUENTES
+------------------------------------------------------------------
+- "Me sale ModuleNotFoundError: antlr4"
+    Activen el entorno virtual y corran pip install -r requirements.txt.
+- "El puerto 8000 esta ocupado"
+    python -m automatalang --servidor --puerto 9000
+- "Los grafos no aparecen"
+    La interfaz web los dibuja sola. Para los reportes por consola
+    (--html) se usa Graphviz si esta instalado y, si no, Viz.js.
+- "Quiero agregar sintaxis nueva"
+    Hay que editar grammar/AutomataLang.g4 y regenerar el parser. Ver
+    CONTRIBUTING.md, seccion 5. Avisen en el grupo antes de hacerlo.
+- "No entiendo una parte del codigo"
+    Corran el ejemplo relacionado en la interfaz web y sigan la funcion
+    desde compilador.py. Si sigue sin quedar claro, pregunten en el grupo
+    antes de cambiarla.

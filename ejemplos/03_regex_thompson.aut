@@ -1,0 +1,12 @@
+# Expresion regular -> AFND (Thompson) -> AFD -> AFD minimo
+
+afnd Contiene01 = regex "(0|1)*01(0|1)*" sobre {0, 1}
+
+probar Contiene01 con "01", "1100", "10", "0010"
+convertir Contiene01 en afd como Contiene01_D
+minimizar Contiene01_D como Contiene01_Min
+graficar Contiene01
+
+afnd Identificador = regex "l(l|d)*" sobre {l, d}
+afnd Identificador2 = regex "l(l*d*)*" sobre {l, d}
+equivalentes Identificador, Identificador2

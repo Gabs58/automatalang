@@ -1,0 +1,5 @@
+── generar (pendiente)  (linea 14)
+   ⚠ la generacion de codigo en python esta pendiente: ver docs/TAREAS.md, tarea 3
+
+── generar (pendiente)  (linea 15)
+   ⚠ la generacion de codigo en javascript esta pendiente: ver docs/TAREAS.md, tarea 3

@@ -1,0 +1,24 @@
+── probar AnBn  (linea 19)
+   "ab"                   ACEPTA   acepta en el estado final q2
+   "aaabbb"               ACEPTA   acepta en el estado final q2
+   "aabbb"                RECHAZA  ninguna rama acepta (6 configuraciones exploradas)
+   "abab"                 RECHAZA  ninguna rama acepta (4 configuraciones exploradas)
+   ε (cadena vacia)       RECHAZA  ninguna rama acepta (1 configuraciones exploradas)
+
+── traza AnBn con "aabb"  (linea 20)
+     0. (q0, aabb, Z)
+     1. (q0, abb, AZ)
+     2. (q0, bb, AAZ)
+     3. (q1, b, AZ)
+     4. (q1, ε, Z)
+     5. (q2, ε, Z)
+   resultado: ACEPTA (acepta en el estado final q2)
+
+── probar Parentesis  (linea 37)
+   "()"                   ACEPTA   acepta por pila vacia
+   "(()())"               ACEPTA   acepta por pila vacia
+   "(()"                  RECHAZA  ninguna rama acepta (5 configuraciones exploradas)
+   ")("                   RECHAZA  ninguna rama acepta (2 configuraciones exploradas)
+
+── graficar AnBn  (linea 38)
+   3 estados, 5 transiciones

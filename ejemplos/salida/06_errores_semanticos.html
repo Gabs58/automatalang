@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>AutómataLang — 06_errores_semanticos.aut</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1f23}
+h1{margin-bottom:0} .sub{color:#666;margin-top:.2rem}
+ul.diag{list-style:none;padding:0} ul.diag li{padding:.35rem .6rem;border-left:4px solid;margin:.3rem 0;background:#fafafa}
+li.error{border-color:#c62828} li.advertencia{border-color:#ef8f00} li.nota{border-color:#00838f} li.ok{border-color:#2e7d32}
+section{border:1px solid #e3e3e3;border-radius:10px;padding:.4rem 1rem 1rem;margin:1rem 0}
+h3 small{color:#888;font-weight:normal;font-size:.8rem}
+pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.85rem}
+.grafo{text-align:center;overflow:auto} .grafo svg{max-width:100%;height:auto}
+</style></head><body>
+<h1>AutómataLang</h1><p class="sub">06_errores_semanticos.aut · con errores: no se ejecuto</p>
+<h2>Diagnosticos</h2><ul class="diag"><li class="error"><b>error</b> linea 7:18 — el estado final &#x27;q5&#x27; no esta declarado en los estados de &#x27;Malo&#x27;</li><li class="error"><b>error</b> linea 10:13 — no determinismo: δ(q0, 0) ya va a q1 (linea 9); aqui va a q2</li><li class="error"><b>error</b> linea 11:13 — el simbolo &#x27;2&#x27; no pertenece al alfabeto de &#x27;Malo&#x27; {0, 1}</li><li class="error"><b>error</b> linea 12:13 — un afd no admite transiciones ε</li><li class="error"><b>error</b> linea 13:9 — el estado &#x27;q3&#x27; no esta declarado en los estados de &#x27;Malo&#x27;</li><li class="error"><b>error</b> linea 14:19 — un AFD tiene exactamente un destino por transicion; si necesitas varios, declara un afnd</li><li class="nota"><b>nota</b> linea 23:4 — &#x27;Ok&#x27; no usa no determinismo ni ε; podria declararse como afd</li><li class="error"><b>error</b> linea 27:4 — el simbolo de entrada &#x27;1&#x27; debe pertenecer tambien al alfabeto de cinta</li><li class="error"><b>error</b> linea 29:12 — el simbolo &#x27;1&#x27; no pertenece al alfabeto de cinta de &#x27;Turing&#x27; {0, _}</li><li class="error"><b>error</b> linea 29:12 — el blanco &#x27;1&#x27; no puede pertenecer al alfabeto de entrada</li><li class="error"><b>error</b> linea 34:25 — movimiento &#x27;R&#x27; invalido; usa D (derecha), I (izquierda) o N (no mover)</li><li class="advertencia"><b>advertencia</b> linea 35:8 — la transicion desde el estado final &#x27;h&#x27; nunca se usa: la maquina se detiene al llegar a un final</li><li class="error"><b>error</b> linea 39:10 — &#x27;Ok&#x27; es un afnd y esta operacion requiere un afd; primero usa: convertir Ok en afd como ...</li><li class="error"><b>error</b> linea 40:14 — la cadena &quot;aab&quot; usa &#x27;b&#x27;, fuera del alfabeto de &#x27;Ok&#x27; {a}</li><li class="error"><b>error</b> linea 40:21 — la cadena &quot;abc&quot; usa &#x27;b&#x27;, &#x27;c&#x27;, fuera del alfabeto de &#x27;Ok&#x27; {a}</li><li class="error"><b>error</b> linea 41:17 — &#x27;Turing&#x27; es un mt y esta operacion requiere un afd o afnd</li><li class="error"><b>error</b> linea 42:9 — &#x27;Okk&#x27; no ha sido declarado; ¿quisiste decir &#x27;Ok&#x27;?</li><li class="error"><b>error</b> linea 43:4 — &#x27;Ok&#x27; ya fue declarado en la linea 18</li></ul>
+<h2>Resultados</h2><p>(sin resultados)</p>
+<details><summary>Programa fuente</summary><pre># Este programa tiene errores a proposito: el analizador semantico los detecta
+
+afd Malo {
+    alfabeto: {0, 1}
+    estados: {q0, q1, q2}
+    inicial: q0
+    finales: {q1, q5}
+    transiciones {
+        (q0, 0) -&gt; q1
+        (q0, 0) -&gt; q2
+        (q0, 2) -&gt; q1
+        (q1, ε) -&gt; q0
+        (q3, 1) -&gt; q0
+        (q1, 1) -&gt; {q0, q2}
+    }
+}
+
+afnd Ok {
+    alfabeto: {a}
+    estados: {p}
+    inicial: p
+    finales: {p}
+    transiciones { (p, a) -&gt; p }
+}
+
+mt Turing {
+    alfabeto: {0, 1}
+    cinta: {0, _}
+    blanco: 1
+    estados: {s, h}
+    inicial: s
+    finales: {h}
+    transiciones {
+        (s, 0) -&gt; (h, 0, R)
+        (h, 0) -&gt; (s, 0, D)
+    }
+}
+
+minimizar Ok como OkMin
+probar Ok con &quot;aab&quot;, &quot;abc&quot;
+equivalentes Ok, Turing
+graficar Okk
+afd Ok { alfabeto: {a} estados: {p} inicial: p finales: {p} transiciones { (p, a) -&gt; p } }
+</pre></details>
+
+</body></html>
