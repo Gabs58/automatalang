@@ -5,3 +5,11 @@ labels: error
 ---
 
 ## Programa .aut que lo produce
+```
+
+```
+
+## Qué pasa
+
+
+## Qué debería pasar
