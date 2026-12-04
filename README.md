@@ -1,6 +1,5 @@
 # AutómataLang
 
-![pruebas](https://github.com/USUARIO/automatalang/actions/workflows/pruebas.yml/badge.svg)
 
 Lenguaje de propósito específico para **definir, validar, simular y transformar** autómatas finitos, autómatas de pila y máquinas de Turing, con la notación que se usa en clase.
 
