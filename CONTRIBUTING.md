@@ -3,7 +3,6 @@
 ## 1. Preparar el entorno (una sola vez)
 
 ```bash
-git clone https://github.com/USUARIO/automatalang.git
 cd automatalang
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
