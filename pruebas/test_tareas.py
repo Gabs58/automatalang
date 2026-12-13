@@ -133,7 +133,6 @@ class PruebasTarea2Chequeos(unittest.TestCase):
         self.assertEqual(cadenas_repetidas(["ab", "b", "ab", "", ""]), ["ab", ""])
 
 
-@unittest.skip("tarea 3 pendiente: quita esta linea cuando la implementes")
 class PruebasTarea3Generador(unittest.TestCase):
     def setUp(self):
         self.afd = automatas()["TerminaB"]
