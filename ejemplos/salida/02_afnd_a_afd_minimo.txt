@@ -1,4 +1,5 @@
 02_afnd_a_afd_minimo.aut:22:4: advertencia: estados inalcanzables en 'Manual': s4
+02_afnd_a_afd_minimo.aut:22:4: advertencia: los estados s0 y s3 de 'Manual' son equivalentes; puedes minimizar
 
 ── probar TerminaAB  (linea 15)
    "ab"                   ACEPTA   estados finales alcanzados: {q2}

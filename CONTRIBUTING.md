@@ -12,7 +12,7 @@ python -m venv .venv
 - Línea 109: `  cd automatalang` → **pon el cursor al inicio de esta línea**, escribe la línea nueva y presiona Enter.
 
 Debe quedar así, con dos espacios al inicio de cada línea:
-Si todo está bien, la última línea dice `OK (skipped=8)`. Las pruebas omitidas son las de las tareas pendientes.
+Si todo está bien, la última línea dice `OK` (62 pruebas, ninguna omitida).
 
 Para ver la interfaz web: `python -m automatalang --servidor` y abre http://localhost:8000.
 

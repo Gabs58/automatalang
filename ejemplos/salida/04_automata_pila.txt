@@ -1,3 +1,5 @@
+04_automata_pila.aut:3:3: nota: el AP 'AnBn' es determinista
+
 ── probar AnBn  (linea 19)
    "ab"                   ACEPTA   acepta en el estado final q2
    "aaabbb"               ACEPTA   acepta en el estado final q2

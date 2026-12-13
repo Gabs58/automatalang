@@ -12,8 +12,35 @@ pre{background:#f6f7f9;padding:.7rem;border-radius:8px;overflow:auto;font-size:.
 </style></head><body>
 <h1>AutómataLang</h1><p class="sub">08_generar_codigo.aut · ejecutado</p>
 <h2>Diagnosticos</h2><ul class="diag"><li class="ok">sin errores ni advertencias</li></ul>
-<h2>Resultados</h2><section><h3>generar (pendiente) <small>linea 14</small></h3><pre>⚠ la generacion de codigo en python esta pendiente: ver docs/TAREAS.md, tarea 3</pre></section><section><h3>generar (pendiente) <small>linea 15</small></h3><pre>⚠ la generacion de codigo en javascript esta pendiente: ver docs/TAREAS.md, tarea 3</pre></section>
-<details><summary>Programa fuente</summary><pre># Tarea 3: traductor a Python y JavaScript (pendiente de implementar)
+<h2>Resultados</h2><section><h3>generar ParUnos en python <small>linea 14</small></h3><pre>def acepta(cadena):
+    estado = &#x27;par&#x27;
+    finales = {&#x27;par&#x27;}
+    transiciones = {(&#x27;par&#x27;, &#x27;0&#x27;): &#x27;par&#x27;, (&#x27;par&#x27;, &#x27;1&#x27;): &#x27;impar&#x27;, (&#x27;impar&#x27;, &#x27;0&#x27;): &#x27;impar&#x27;, (&#x27;impar&#x27;, &#x27;1&#x27;): &#x27;par&#x27;}
+    for simbolo in cadena:
+        destino = transiciones.get((estado, simbolo))
+        if destino is None:
+            return False
+        estado = destino
+    return estado in finales</pre></section><section><h3>generar ParUnos en javascript <small>linea 15</small></h3><pre>codigo guardado en par_unos.js
+
+function acepta(cadena) {
+    const inicial = &quot;par&quot;;
+    const finales = new Set([&quot;par&quot;]);
+    const transiciones = new Map([
+        [&quot;par&quot;, new Map([[&quot;0&quot;, &quot;par&quot;], [&quot;1&quot;, &quot;impar&quot;]])],
+        [&quot;impar&quot;, new Map([[&quot;0&quot;, &quot;impar&quot;], [&quot;1&quot;, &quot;par&quot;]])],
+    ]);
+    let estado = inicial;
+    for (const simbolo of cadena) {
+        const salidas = transiciones.get(estado);
+        if (salidas === undefined || !salidas.has(simbolo)) {
+            return false;
+        }
+        estado = salidas.get(simbolo);
+    }
+    return finales.has(estado);
+}</pre></section>
+<details><summary>Programa fuente</summary><pre># Traductor: el mismo AFD se convierte en codigo Python y JavaScript
 
 afd ParUnos {
     alfabeto: {0, 1}

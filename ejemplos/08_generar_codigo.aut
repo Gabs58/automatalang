@@ -1,4 +1,4 @@
-# Tarea 3: traductor a Python y JavaScript (pendiente de implementar)
+# Traductor: el mismo AFD se convierte en codigo Python y JavaScript
 
 afd ParUnos {
     alfabeto: {0, 1}

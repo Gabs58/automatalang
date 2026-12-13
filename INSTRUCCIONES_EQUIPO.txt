@@ -62,6 +62,11 @@ Se corre en localhost con una interfaz web para la demo.
 ------------------------------------------------------------------
 3. LO QUE FALTA
 ------------------------------------------------------------------
+ACTUALIZACION 13-DIC: las dos tareas estan terminadas y unidas al main
+(Tarea 2: Keynes Stephens Watson; Tarea 3: Diego Esteban Jimenez
+Gutierrez). Las 62 pruebas pasan sin omitidas. Lo de abajo queda como
+registro de como se repartio el trabajo.
+
 Cada tarea ya tiene el archivo con las funciones vacias, la conexion con
 el resto del programa y las pruebas listas. Solo hay que escribir la
 logica. Las dos se programan en Python.
@@ -117,7 +122,7 @@ Comprobar que todo funciona:
 
   python -m unittest discover -s pruebas -t .
 
-  La ultima linea debe decir:  OK (skipped=8)
+  La ultima linea debe decir:  OK  (62 pruebas)
   Las 8 pruebas omitidas son las de las tareas 2 y 3.
 
 Abrir la interfaz web:

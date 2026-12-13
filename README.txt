@@ -176,7 +176,7 @@ Los errores sintacticos de ANTLR se traducen al espanol.
   ejemplos/05_maquina_turing.aut      incremento binario
   ejemplos/06_errores_semanticos.aut  programa con errores a proposito
   ejemplos/07_operaciones.aut         union, interseccion, complemento...
-  ejemplos/08_generar_codigo.aut      traductor (pendiente)
+  ejemplos/08_generar_codigo.aut      traductor a Python y JavaScript
   ejemplos/09_gramaticas.aut          LL(1), analisis predictivo, Earley,
                                       GLC -> AP
   ejemplos/salida/                    salida de consola (.txt) y
@@ -196,8 +196,8 @@ Los errores sintacticos de ANTLR se traducen al espanol.
   automatalang/regex.py          Visitor de Thompson
   automatalang/gramaticas.py     gramaticas: LL(1), Earley, GLC -> AP
   automatalang/operaciones.py    union, interseccion, complemento, ...
-  automatalang/chequeos.py       chequeos semanticos extra (pendiente)
-  automatalang/generador.py      traductor a Python/JS (pendiente)
+  automatalang/chequeos.py       chequeos semanticos extra
+  automatalang/generador.py      traductor a Python/JS
   automatalang/servidor.py       servidor web local
   automatalang/web/index.html    interfaz web
   automatalang/automatas.py      modelos AFD, AFND, AP, MT y simulacion

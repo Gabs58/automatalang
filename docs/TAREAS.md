@@ -2,15 +2,15 @@
 
 | Tarea | Estado | Responsable |
 |---|---|---|
-| Lenguaje base: AFD, AFND, AP, MT, regex, comandos, semántico | ✅ hecha | _tu nombre_ |
-| Gramáticas libres de contexto (LL(1), Earley, GLC → AP) | ✅ hecha | _tu nombre_ |
-| Tarea 1: operaciones entre lenguajes | ✅ hecha | _tu nombre_ |
-| Interfaz web en localhost | ✅ hecha | _tu nombre_ |
-| **Tarea 2: chequeos semánticos inteligentes** | ⏳ pendiente | _compañero 1_ |
-| **Tarea 3: traductor a Python y JavaScript** | ⏳ pendiente | _compañero 2_ |
-| Presentación y demo | ⏳ pendiente | todos |
+| Lenguaje base: AFD, AFND, AP, MT, regex, comandos, semántico | ✅ hecha | Gabriel Bustos Moreno |
+| Gramáticas libres de contexto (LL(1), Earley, GLC → AP) | ✅ hecha | Gabriel Bustos Moreno |
+| Tarea 1: operaciones entre lenguajes | ✅ hecha | Gabriel Bustos Moreno |
+| Interfaz web en localhost | ✅ hecha | Gabriel Bustos Moreno |
+| **Tarea 2: chequeos semánticos inteligentes** | ✅ hecha | Keynes Stephens Watson |
+| **Tarea 3: traductor a Python y JavaScript** | ✅ hecha | Diego Esteban Jiménez Gutiérrez |
+| Presentación y demo | ✅ hecha | todos |
 
-Las tareas pendientes ya tienen preparado:
+Las tareas 2 y 3 se repartieron con esto ya preparado:
 
 - la gramática y el parser (no hay que instalar ANTLR),
 - la conexión con el análisis semántico y el intérprete,
