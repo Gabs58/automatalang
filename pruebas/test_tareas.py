@@ -91,7 +91,6 @@ class PruebasTarea1Operaciones(unittest.TestCase):
         self.assertFalse(any("pendiente" in bloque.titulo for bloque in resultado.bloques))
 
 
-@unittest.skip("tarea 2 pendiente: quita esta linea cuando la implementes")
 class PruebasTarea2Chequeos(unittest.TestCase):
     def test_estados_equivalentes(self):
         resultado, instrucciones = analizar("""
